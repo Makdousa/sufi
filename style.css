@@ -1,0 +1,338 @@
+:root {
+  --bg: #15121a;
+  --panel: #211c29;
+  --panel-light: #2b2435;
+  --text: #f1eef6;
+  --text-dim: #ab9fc0;
+  --accent: #9b6dd6;
+  --border: #392f47;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 2rem 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+}
+
+.nav-link {
+  display: inline-block;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  margin-top: 0.5rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  padding: 1rem 1.5rem 0.5rem;
+}
+
+.legend button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.legend button .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.legend button.inactive {
+  opacity: 0.35;
+}
+
+.timeline-wrap {
+  overflow-x: auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-width: max-content;
+  padding: 0 2rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+}
+
+.event {
+  position: relative;
+  width: 190px;
+  flex: none;
+  padding-top: 44px;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.event.hidden {
+  display: none;
+}
+
+.event .marker {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--border);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.event.active .marker {
+  box-shadow: 0 0 0 3px var(--text);
+  transform: translateX(-50%) scale(1.15);
+}
+
+.event .ev-date {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-bottom: 0.2rem;
+}
+
+.event .ev-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0 0.3rem;
+}
+
+.detail-wrap {
+  padding: 0 1.5rem 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+.detail {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  max-width: 780px;
+  width: 100%;
+  padding: 1.75rem;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.5rem;
+}
+
+.detail .cat-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: #15121a;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  margin-right: 0.4rem;
+}
+
+.detail .detail-date {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.detail h2 {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 1.4rem;
+}
+
+.detail .summary {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.detail .background {
+  background: var(--panel-light);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  line-height: 1.55;
+  font-size: 0.92rem;
+  color: var(--text-dim);
+}
+
+.detail .background strong {
+  color: var(--text);
+}
+
+.detail .image-box {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel-light);
+  border: 1px dashed var(--border);
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 0.8rem;
+}
+
+.detail .image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.detail .image-box:not(:first-child) {
+  margin-top: 1rem;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 13, 0.92);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: min(90vw, 1100px);
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  cursor: zoom-out;
+}
+
+.lightbox-caption {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  max-width: 700px;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.6rem;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.actors-wrap {
+  padding: 1rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.actors-list {
+  max-width: 780px;
+  width: 100%;
+}
+
+.actors-section-title {
+  font-size: 1.2rem;
+  margin: 2.5rem 0 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.actors-section-title:first-child {
+  margin-top: 0;
+}
+
+.actor-detail {
+  margin-bottom: 1.5rem;
+}
+
+.actor-detail h3 {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 1.2rem;
+}
+
+.actor-detail p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+
+.detail.no-image {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 640px) {
+  .actor-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail .image-caption {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}
